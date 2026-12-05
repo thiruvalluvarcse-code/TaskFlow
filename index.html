@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="TaskFlow helps you organize your day, one task at a time.">
+  <title>TaskFlow — Your personal task manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">TaskFlow</span>
+      </a>
+      <p class="topbar-note">A little more focus, every day.</p>
+    </header>
+
+    <section class="welcome" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1 id="page-title">Make today <span>count.</span></h1>
+        <p class="welcome-copy">Organize your day, one task at a time.</p>
+      </div>
+      <div class="date-card">
+        <span class="date-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M7.5 3.5v3M16.5 3.5v3M4 9.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span id="current-date"></span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Task statistics">
+      <article class="stat-card stat-total">
+        <div class="stat-topline"><span>Total tasks</span><span class="stat-icon" aria-hidden="true">◎</span></div>
+        <p class="stat-value" id="total-count">0</p>
+        <p class="stat-caption">Everything on your list</p>
+      </article>
+      <article class="stat-card stat-completed">
+        <div class="stat-topline"><span>Completed</span><span class="stat-icon" aria-hidden="true">✓</span></div>
+        <p class="stat-value" id="completed-count">0</p>
+        <p class="stat-caption">Things you’ve checked off</p>
+      </article>
+      <article class="stat-card stat-pending">
+        <div class="stat-topline"><span>Still to do</span><span class="stat-icon" aria-hidden="true">◷</span></div>
+        <p class="stat-value" id="pending-count">0</p>
+        <p class="stat-caption">One step at a time</p>
+      </article>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR DAY, YOUR PACE</p>
+          <h2 id="tasks-heading">My tasks</h2>
+        </div>
+        <p class="date-label" id="task-date"></p>
+      </div>
+
+      <form class="add-task-form" id="add-task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <span class="input-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input id="task-input" type="text" maxlength="180" placeholder="What needs to be done today?" autocomplete="off">
+        <button class="add-button" type="submit"><span>Add task</span><span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All <span id="all-filter-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button" disabled>Clear completed</button>
+      </div>
+
+        <p class="all-done-message" id="all-done-message" role="status" hidden></p>
+      <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals"></ul>
+
+      <div class="list-footer">
+        <p id="remaining-count">0 tasks left</p>
+        <p class="keyboard-hint"><kbd>Enter</kbd> to add a task</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span class="footer-sparkle" aria-hidden="true">✦</span>
+      <p>Small steps make big days.</p>
+    </footer>
+  </main>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
